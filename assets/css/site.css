@@ -812,3 +812,8 @@ html[data-theme=claro] .up-out{background:var(--carbon)}
 @media (max-width:600px){.s2-chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}.s2-chip{min-width:0;padding:10px}#s2-extra,#s2-anios{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}.s2-tipo{padding:12px}}
 @media (max-width:600px){.s2-chip{padding:10px 8px}.s2-chip small{font-size:11px;white-space:nowrap}.s2-chip b{font-size:14px}}
 .s2-chip{align-content:start}
+/* Cambio de tema suave (sigue el modo claro/oscuro del dispositivo si el usuario no eligió) */
+body,.hdr,.sec,.card,.ftr,footer{transition:background-color .45s ease,color .45s ease,border-color .45s ease}
+@media (prefers-reduced-motion:reduce){body,.hdr,.sec,.card,.ftr,footer{transition:none}}
+.art ul.fuentes{font-size:14px;opacity:.85}.art ul.fuentes a{word-break:break-word}
+.sc-news .sc-t{font-size:clamp(30px,4.2vw,62px);max-width:22ch}

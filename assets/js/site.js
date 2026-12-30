@@ -212,7 +212,7 @@ document.querySelectorAll('.ck-open').forEach(function(k){k.addEventListener('cl
 (function(){var w=document.querySelector('.showcase');if(!w)return;
 var S=[].slice.call(w.querySelectorAll('.sc-slide')),D=[].slice.call(w.querySelectorAll('.sc-dot')),cnt=w.querySelector('.sc-count b'),i=0,user=false,inView=true,hover=false;
 var red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,save=navigator.connection&&navigator.connection.saveData;
-w.style.setProperty('--dur','7s');if(red)w.classList.add('static');
+w.style.setProperty('--dur','5s');if(red)w.classList.add('static');
 function load(k){var s=S[(k+S.length)%S.length];if(!s)return;s.querySelectorAll('[data-src]').forEach(function(m){if(m.tagName==='VIDEO'){if(red||save)return;m.src=m.dataset.src}else m.src=m.dataset.src;m.removeAttribute('data-src')})}
 function vids(){S.forEach(function(s,k){var v=s.querySelector('video');if(!v)return;if(k===i&&inView&&!red&&!save&&v.src){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})}
 function state(){var p=user||hover||!inView||document.hidden;w.classList.toggle('paused',p||red);vids()}
