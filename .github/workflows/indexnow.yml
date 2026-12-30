@@ -11,14 +11,17 @@ jobs:
       - uses: actions/checkout@v4
         with: { fetch-depth: 2 }
       - name: Esperar despliegue de GitHub Pages
-        run: sleep 90
+        run: [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] || sleep 90
       - name: Enviar URL cambiadas a IndexNow
         run: |
           python3 - <<'PY'
           import subprocess, json, urllib.request
           host = "www.skylineconstructions.build"; key = "bc443397e26f445c8624f6178b668864"
           files = subprocess.run(["git", "diff", "--name-only", "HEAD~1", "HEAD"], capture_output=True, text=True).stdout.split()
+          import os, re
           urls = {f"https://{host}/", f"https://{host}/blog/"}
+          if os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch":
+              urls |= set(re.findall(r"<loc>([^<]+)</loc>", open("sitemap.xml", encoding="utf-8").read()))
           for f in files:
               if f.endswith("index.html"):
                   p = f[:-len("index.html")]
