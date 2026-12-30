@@ -21,7 +21,7 @@ def slide(label, img, cat, title, desc, btns, dim):
 def news(p, short):
     d = datetime.date.fromisoformat(p["date"]).strftime("%d.%m.%Y")
     t = p["title"].split(":")[0] if len(p["title"]) > 70 else p["title"]
-    a, l = slide(short, p["img"], f'Noticias · {p["cat"]}', t, p["desc"],
+    a, l = slide(short, p["img"], ('Noticias · Actualidad Ecuador' if p['cat'] == 'Noticias' else f'Análisis · {p["cat"]}'), t, p["desc"],
                  f'<a class="btn btn-oro" href="/blog/{p["slug"]}/">Leer la noticia</a><a class="btn btn-line" href="/blog/">Ver todas las noticias</a>',
                  f"{d} · Actualidad del sector")
     return a.replace('class="sc-slide"', 'class="sc-slide sc-news"', 1), l
@@ -34,10 +34,10 @@ def fix_static(a, label):
     return a, label
 
 socio = static["Socio inmobiliario"].replace("Servicio · Socio inmobiliario", "Servicio · Socio estratégico")
-S = [fix_static(static["Monteza Residences"], "Monteza Residences")]
-if posts: S.append(news(posts[0], "Noticia del día"))
-S.append(fix_static(socio, "Socio estratégico"))
-S.append(slide("Dirección de proyectos", "servicios/gestion-proyectos", "Servicio · Dirección de proyectos",
+S = [fix_static(static["Monteza Residences"], "Monteza")]
+if posts: S.append(news(posts[0], "Noticia"))
+S.append(fix_static(socio, "Socio"))
+S.append(slide("Dirección", "servicios/gestion-proyectos", "Servicio · Dirección de proyectos",
                "Tu obra, con costo y plazo bajo control.",
                "Planificación, presupuesto, compras, calidad según la NEC y reportes semanales: sabes cuánto llevas invertido y cuánto falta.",
                '<button type="button" class="btn btn-oro" data-serv="Gestión de proyectos">Cotizar la dirección de mi obra</button><a class="btn btn-line" href="/services/gestion-proyectos/">Cómo trabajamos</a>',
@@ -49,8 +49,8 @@ S.append(slide("Corretaje", "servicios/vende-tu-propiedad", "Servicio · Correta
                '<button type="button" class="btn btn-oro" data-serv="Venta y arriendo de tu propiedad">Valorar mi propiedad gratis</button><a class="btn btn-line" href="/services/corretaje/">Ver el servicio</a>',
                "Venta · Arriendo · Quito, Manta y Tonsupa"))
 if len(posts) > 2: S.append(news(posts[2], "Actualidad"))
-S.append(fix_static(static["Construcción digital"], "Construcción digital"))
-S.append(fix_static(static["Compra segura"], "Compra segura"))
+S.append(fix_static(static["Construcción digital"], "BIM"))
+S.append(fix_static(static["Compra segura"], "Confianza"))
 
 n = len(S)
 arts = []
