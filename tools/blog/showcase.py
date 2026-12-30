@@ -71,3 +71,15 @@ ui = re.sub(r'<span class="sc-count"><b>01</b> / \d+</span>', f'<span class="sc-
 s = s.replace(sec, head + "".join(arts) + ui, 1)
 idx.write_text(s, encoding="utf-8")
 print("showcase slides:", n)
+
+# Franja "Ahora en Skyline": noticias recientes + servicios
+s = idx.read_text(encoding="utf-8")
+items = ['<a href="/monteza/"><b>Preventa abierta</b>Monteza Residences en San Isidro del Inca, Quito norte</a>']
+items += [f'<a href="/blog/{p["slug"]}/"><b>{"Noticia" if p["cat"] == "Noticias" else "Nuevo artículo"}</b>{esc(p["title"].split(":")[0] if len(p["title"]) > 80 else p["title"])}</a>' for p in posts[:4]]
+items += ['<a href="/services/socio-inmobiliario/"><b>Socio estratégico</b>Tú aportas el terreno, nosotros el proyecto: ganancia compartida</a>',
+          '<a href="/services/gestion-proyectos/"><b>Dirección de proyectos</b>Costo y plazo de tu obra bajo control</a>',
+          '<a href="/services/corretaje/"><b>Corretaje</b>Venta y arriendo en Quito, Manta y Tonsupa</a>',
+          '<a href="/seguridad/"><b>Seguridad</b>Conoce nuestros canales oficiales</a>']
+s = re.sub(r'(<div class="ticker"[^>]*>.*?<div class="tk-r">).*?(</div></div></div>)', lambda m: m.group(1) + "<i></i>".join(items) + "<i></i>" + m.group(2), s, count=1, flags=re.S)
+idx.write_text(s, encoding="utf-8")
+print("ticker items:", len(items))
